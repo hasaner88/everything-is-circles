@@ -212,6 +212,61 @@ export const dict = {
     tr: `Ses, havanın basıncının yükselip alçalmasıdır; yani o da bir dalga, dolayısıyla çemberlerin toplamıdır. İç kulağın da benzer bir şey yapar: farklı bölgeleri farklı ses perdelerine tepki verir. Harmonikleri elle karıştır, dalgayı ve ${term('spectrum', 'spektrumunu')} yan yana izle, sonra ıslığının bir tepe çizmesine izin ver.`,
   },
 
+  'c5.canvasLabel': {
+    en: 'Top: the sound wave (oscilloscope). Bottom: its spectrum, the strength of each frequency on a logarithmic axis from 40 Hz to 8 kHz.',
+    pl: 'U góry: fala dźwiękowa (oscyloskop). Na dole: jej widmo, czyli siła każdej częstotliwości na osi logarytmicznej od 40 Hz do 8 kHz.',
+    tr: 'Üstte: ses dalgası (osiloskop). Altta: spektrumu, yani her frekansın gücü; eksen 40 Hz’den 8 kHz’e logaritmik.',
+  },
+  'c5.play': { en: 'Play the sound', pl: 'Włącz dźwięk', tr: 'Sesi çal' },
+  'c5.stop': { en: 'Stop the sound', pl: 'Wyłącz dźwięk', tr: 'Sesi durdur' },
+  'c5.f0': { en: 'Fundamental f₀', pl: 'Ton podstawowy f₀', tr: 'Temel frekans f₀' },
+  'c5.drawbars': { en: 'Harmonics 1 to 8 (drawbars)', pl: 'Harmoniczne od 1 do 8 (suwaki rejestrowe)', tr: '1’den 8’e harmonikler (çekme kollar)' },
+  'c5.barLabel': { en: 'Harmonic {h}, {f} Hz', pl: 'Harmoniczna {h}, {f} Hz', tr: '{h}. harmonik, {f} Hz' },
+  'c5.preset.pure': { en: 'Pure tone', pl: 'Czysty ton', tr: 'Saf ton' },
+  'c5.preset.odd': { en: 'Odd only (square)', pl: 'Tylko nieparzyste (prostokąt)', tr: 'Yalnız tekler (kare)' },
+  'c5.preset.all': { en: 'All (sawtooth)', pl: 'Wszystkie (piła)', tr: 'Hepsi (testere)' },
+  'c5.preset.soft': { en: 'Soft', pl: 'Miękki', tr: 'Yumuşak' },
+  'c5.volume': { en: 'Volume', pl: 'Głośność', tr: 'Ses düzeyi' },
+  'c5.mic': { en: 'Use the microphone', pl: 'Użyj mikrofonu', tr: 'Mikrofonu kullan' },
+  'c5.micStop': { en: 'Stop the microphone', pl: 'Wyłącz mikrofon', tr: 'Mikrofonu kapat' },
+  'c5.micExplain': {
+    en: 'Your browser will now ask for permission to use the microphone. The sound is analysed live in this page only: nothing is recorded, saved or sent anywhere. Whistle a steady note and watch the peak.',
+    pl: 'Przeglądarka zapyta teraz o dostęp do mikrofonu. Dźwięk jest analizowany na żywo tylko na tej stronie: nic nie jest nagrywane, zapisywane ani nigdzie wysyłane. Zagwiżdż równy dźwięk i obserwuj szczyt.',
+    tr: 'Tarayıcın şimdi mikrofon izni isteyecek. Ses yalnızca bu sayfada, canlı olarak incelenir: hiçbir şey kaydedilmez, saklanmaz ya da bir yere gönderilmez. Sabit bir ıslık çal ve tepeyi izle.',
+  },
+  'c5.micAllow': { en: 'Continue', pl: 'Dalej', tr: 'Devam et' },
+  'c5.micCancel': { en: 'Not now', pl: 'Nie teraz', tr: 'Şimdi değil' },
+  'c5.micInsecure': {
+    en: 'The microphone only works on a secure page (https or localhost).',
+    pl: 'Mikrofon działa tylko na bezpiecznej stronie (https lub localhost).',
+    tr: 'Mikrofon yalnızca güvenli bir sayfada çalışır (https ya da localhost).',
+  },
+  'c5.micDenied': {
+    en: 'Microphone permission was refused. You can allow it in the browser’s site settings.',
+    pl: 'Odmówiono dostępu do mikrofonu. Możesz go przyznać w ustawieniach strony w przeglądarce.',
+    tr: 'Mikrofon izni verilmedi. Tarayıcının site ayarlarından izin verebilirsin.',
+  },
+  'c5.micNone': { en: 'No microphone was found.', pl: 'Nie znaleziono mikrofonu.', tr: 'Mikrofon bulunamadı.' },
+  'c5.computed': {
+    en: 'Silent: both traces are computed from the sliders. Play the sound to measure the real audio.',
+    pl: 'Bez dźwięku: oba wykresy są obliczane z suwaków. Włącz dźwięk, aby zmierzyć prawdziwy sygnał.',
+    tr: 'Sessiz: iki çizim de kaydırıcılardan hesaplanıyor. Gerçek sesi ölçmek için sesi çal.',
+  },
+  'c5.measuring': {
+    en: 'Playing: both traces are measured from the sound itself, with an FFT.',
+    pl: 'Gra: oba wykresy są mierzone z samego dźwięku, za pomocą FFT.',
+    tr: 'Çalıyor: iki çizim de sesin kendisinden FFT ile ölçülüyor.',
+  },
+  'c5.listening': { en: 'Listening… whistle a steady note.', pl: 'Słucham… zagwiżdż równy dźwięk.', tr: 'Dinliyorum… sabit bir ıslık çal.' },
+  'c5.peak': {
+    en: 'Loudest frequency: {f} Hz, closest note {note} ({c} cents).',
+    pl: 'Najgłośniejsza częstotliwość: {f} Hz, najbliższa nuta {note} ({c} centów).',
+    tr: 'En güçlü frekans: {f} Hz, en yakın nota {note} ({c} sent).',
+  },
+  'c5.scope': { en: 'Wave', pl: 'Fala', tr: 'Dalga' },
+  'c5.scopeMic': { en: 'Wave from the microphone', pl: 'Fala z mikrofonu', tr: 'Mikrofondan gelen dalga' },
+  'c5.spectrum': { en: 'Spectrum', pl: 'Widmo', tr: 'Spektrum' },
+
   // ───────────── VI. Compress it ─────────────
   'c6.title': { en: 'Compress it', pl: 'Skompresuj to', tr: 'Sıkıştır' },
   'c6.lede': {
@@ -220,6 +275,38 @@ export const dict = {
     tr: `Bir fotoğraf sayılardan oluşan bir ızgaradır ve her 8×8’lik parçası ${term('dct', 'DCT')} ile 64 çizgili desenin karışımı olarak yazılabilir. Bu karışımın çoğu çok küçüktür. Küçük kısımları at, resim neredeyse hiç değişmez: JPEG’in temel fikri budur.`,
   },
 
+  'c6.canvasLabel': {
+    en: 'A grayscale picture of the orrery. Left of the brass divider: the original; right: rebuilt from the kept coefficients. Click a block to inspect it.',
+    pl: 'Szare zdjęcie planetarium. Na lewo od mosiężnej linii: oryginał; na prawo: obraz odtworzony z zachowanych współczynników. Kliknij blok, aby go obejrzeć.',
+    tr: 'Gezegen makinesinin gri tonlu bir resmi. Pirinç çizginin solunda: asıl resim; sağında: tutulan katsayılardan yeniden kurulmuş hali. İncelemek için bir bloğa tıkla.',
+  },
+  'c6.keep': { en: 'Numbers kept per 8×8 block', pl: 'Liczby zachowane w bloku 8×8', tr: '8×8 blok başına tutulan sayı' },
+  'c6.keepValue': { en: '{k} of 64 ({p} %)', pl: '{k} z 64 ({p} %)', tr: '64’te {k} (%{p})' },
+  'c6.compare': { en: 'Divider', pl: 'Linia podziału', tr: 'Ayırıcı' },
+  'c6.compareValue': { en: '{p} % original', pl: '{p} % oryginału', tr: '%{p} asıl resim' },
+  'c6.grid': { en: 'Show the 8×8 blocks', pl: 'Pokaż bloki 8×8', tr: '8×8 blokları göster' },
+  'c6.psnr': {
+    en: 'Difference from the original: PSNR {db} dB (higher = closer).',
+    pl: 'Różnica względem oryginału: PSNR {db} dB (więcej = bliżej).',
+    tr: 'Asıl resimden fark: PSNR {db} dB (yüksek = daha yakın).',
+  },
+  'c6.inspTitle': { en: 'Block {x}, {y}', pl: 'Blok {x}, {y}', tr: 'Blok {x}, {y}' },
+  'c6.inspBlock': { en: 'The block', pl: 'Blok', tr: 'Blok' },
+  'c6.inspCoef': { en: 'Its 64 numbers (brass = kept)', pl: 'Jego 64 liczby (mosiężne = zachowane)', tr: '64 sayısı (pirinç = tutulan)' },
+  'c6.inspBack': { en: 'Rebuilt', pl: 'Odtworzony', tr: 'Yeniden kurulan' },
+  'c6.note': {
+    en: 'Real JPEG also rounds the numbers with a quantisation table, packs them with entropy coding and handles colour. This shows the idea, not the file size.',
+    pl: 'Prawdziwy JPEG dodatkowo zaokrągla liczby według tablicy kwantyzacji, pakuje je kodowaniem entropijnym i obsługuje kolor. Tu widać sam pomysł, nie rozmiar pliku.',
+    tr: 'Gerçek JPEG ayrıca sayıları bir niceleme tablosuyla yuvarlar, entropi kodlamasıyla paketler ve rengi de işler. Burada yalnızca fikir görünüyor, dosya boyutu değil.',
+  },
+  'c6.hint': {
+    en: 'Drag the brass line to compare. Click a block to inspect it.',
+    pl: 'Przeciągnij mosiężną linię, aby porównać. Kliknij blok, aby go obejrzeć.',
+    tr: 'Karşılaştırmak için pirinç çizgiyi sürükle. İncelemek için bir bloğa tıkla.',
+  },
+  'c6.before': { en: 'original', pl: 'oryginał', tr: 'asıl' },
+  'c6.after': { en: 'compressed', pl: 'skompresowany', tr: 'sıkıştırılmış' },
+
   // ───────────── VII. Radar ─────────────
   'c7.title': { en: 'Radar: hearing motion', pl: 'Radar: słyszeć ruch', tr: 'Radar: hareketi duymak' },
   'c7.lede': {
@@ -227,6 +314,45 @@ export const dict = {
     pl: `Wyślij falę w stronę czegoś, co się porusza, a echo wróci z nieco inną częstotliwością: wyższą, gdy obiekt się zbliża, i niższą, gdy się oddala. To ${term('doppler', 'efekt Dopplera')}. Transformata Fouriera znajduje to przesunięcie, a z przesunięcia wynika prędkość. Tak działają radarowe mierniki prędkości i radary pogodowe.`,
     tr: `Hareket eden bir şeye dalga gönder; yankı biraz farklı bir frekansla geri döner: yaklaşıyorsa daha yüksek, uzaklaşıyorsa daha düşük. Buna ${term('doppler', 'Doppler etkisi')} denir. Fourier dönüşümü bu kaymayı bulur, kayma da hızı verir. Trafik hız radarları ve hava durumu radarları böyle çalışır.`,
   },
+
+  'c7.canvasLabel': {
+    en: 'Top: a radar sends waves at a target and the echo returns squeezed or stretched (not to scale). Bottom: the spectrum of the radar signal; the peak sits at the Doppler shift.',
+    pl: 'U góry: radar wysyła fale w stronę celu, a echo wraca ściśnięte lub rozciągnięte (nie w skali). Na dole: widmo sygnału radaru; szczyt leży na przesunięciu Dopplera.',
+    tr: 'Üstte: radar hedefe dalga gönderir, yankı sıkışmış ya da gerilmiş olarak döner (ölçekli değil). Altta: radar sinyalinin spektrumu; tepe Doppler kaymasının olduğu yerde.',
+  },
+  'c7.target': { en: 'Target', pl: 'Cel', tr: 'Hedef' },
+  'c7.car': { en: 'Car, traffic radar', pl: 'Samochód, radar drogowy', tr: 'Araba, trafik radarı' },
+  'c7.rain': { en: 'Rain, weather radar', pl: 'Deszcz, radar pogodowy', tr: 'Yağmur, hava radarı' },
+  'c7.speed': { en: 'Speed toward the radar', pl: 'Prędkość w stronę radaru', tr: 'Radara doğru hız' },
+  'c7.listen': { en: 'Listen to the shift', pl: 'Posłuchaj przesunięcia', tr: 'Kaymayı dinle' },
+  'c7.listenStop': { en: 'Stop listening', pl: 'Przestań słuchać', tr: 'Dinlemeyi bırak' },
+  'c7.now': {
+    en: '<i>v</i> = {v} m/s, <i>f</i><sub>0</sub> = {f0} GHz → <i>f</i><sub>D</sub> = {fd} Hz',
+    pl: '<i>v</i> = {v} m/s, <i>f</i><sub>0</sub> = {f0} GHz → <i>f</i><sub>D</sub> = {fd} Hz',
+    tr: '<i>v</i> = {v} m/s, <i>f</i><sub>0</sub> = {f0} GHz → <i>f</i><sub>D</sub> = {fd} Hz',
+  },
+  'c7.measured': {
+    en: 'The FFT finds the peak at {fd} Hz, which gives back a speed of {v} km/h.',
+    pl: 'FFT znajduje szczyt przy {fd} Hz, co daje z powrotem prędkość {v} km/h.',
+    tr: 'FFT tepeyi {fd} Hz’de buluyor; bu da geriye {v} km/h hız veriyor.',
+  },
+  'c7.measuredStill': {
+    en: 'Standing still: no shift, the echo sits at 0 Hz with everything else that does not move.',
+    pl: 'Bez ruchu: brak przesunięcia, echo leży przy 0 Hz razem ze wszystkim, co stoi w miejscu.',
+    tr: 'Hareketsiz: kayma yok, yankı hareket etmeyen her şeyle birlikte 0 Hz’de duruyor.',
+  },
+  'c7.note': {
+    en: 'Traffic speed radars often use the K band near 24 GHz; weather radars in Europe commonly use the C band near 5.6 GHz. The same speed gives a smaller shift at the lower frequency.',
+    pl: 'Radarowe mierniki prędkości często pracują w paśmie K, w okolicach 24 GHz; radary pogodowe w Europie zwykle w paśmie C, w okolicach 5,6 GHz. Ta sama prędkość daje mniejsze przesunięcie przy niższej częstotliwości.',
+    tr: 'Trafik hız radarları çoğunlukla 24 GHz civarındaki K bandını, Avrupa’daki hava radarları ise genellikle 5,6 GHz civarındaki C bandını kullanır. Aynı hız, daha düşük frekansta daha küçük bir kayma verir.',
+  },
+  'c7.notToScale': { en: 'not to scale', pl: 'nie w skali', tr: 'ölçekli değil' },
+  'c7.radar': { en: 'radar', pl: 'radar', tr: 'radar' },
+  'c7.approaching': { en: 'approaching', pl: 'zbliża się', tr: 'yaklaşıyor' },
+  'c7.leaving': { en: 'moving away', pl: 'oddala się', tr: 'uzaklaşıyor' },
+  'c7.still': { en: 'standing still', pl: 'stoi', tr: 'duruyor' },
+  'c7.spectrum': { en: 'Spectrum of the simulated radar signal', pl: 'Widmo symulowanego sygnału radaru', tr: 'Simüle edilmiş radar sinyalinin spektrumu' },
+  'c7.clutter': { en: 'things that do not move', pl: 'to, co stoi w miejscu', tr: 'hareket etmeyenler' },
 
   // ───────────── VIII. Quiz ─────────────
   'c8.title': { en: 'Challenge arena', pl: 'Sprawdź się', tr: 'Kendini sına' },
@@ -330,6 +456,12 @@ export const dict = {
     pl: 'Dyskretna transformata kosinusowa: krewna DFT, która używa wyłącznie kosinusów, co dobrze pasuje do bloków obrazu. JPEG stosuje ją do bloków 8×8 pikseli.',
     tr: 'Ayrık kosinüs dönüşümü: yalnızca kosinüs kullanan, DFT’nin bir akrabası; görüntü bloklarına çok uygundur. JPEG bunu 8×8 piksellik bloklara uygular.',
   },
+  'gloss.psnr.term': { en: 'PSNR', pl: 'PSNR', tr: 'PSNR' },
+  'gloss.psnr.def': {
+    en: 'Peak signal-to-noise ratio: how close a compressed picture is to the original, in decibels. It compares the pixel errors with the largest possible pixel value; higher means closer.',
+    pl: 'Szczytowy stosunek sygnału do szumu: jak bardzo skompresowany obraz przypomina oryginał, w decybelach. Porównuje błędy pikseli z największą możliwą wartością piksela; więcej znaczy bliżej.',
+    tr: 'Tepe sinyal-gürültü oranı: sıkıştırılmış bir resmin asıl resme ne kadar yakın olduğunu desibel olarak verir. Piksel hatalarını en büyük olası piksel değeriyle karşılaştırır; yüksek değer daha yakın demektir.',
+  },
   'gloss.doppler.term': { en: 'Doppler effect', pl: 'Efekt Dopplera', tr: 'Doppler etkisi' },
   'gloss.doppler.def': {
     en: 'The change in a wave’s frequency when its source or the object reflecting it moves: higher when it approaches, lower when it moves away.',
@@ -341,7 +473,7 @@ export const dict = {
 export const glossaryKeys = [
   'gloss.epicycle', 'gloss.sine', 'gloss.phasor', 'gloss.frequency', 'gloss.amplitude', 'gloss.phase',
   'gloss.harmonic', 'gloss.fourierSeries', 'gloss.gibbs', 'gloss.dft', 'gloss.fft', 'gloss.spectrum',
-  'gloss.dct', 'gloss.doppler',
+  'gloss.dct', 'gloss.psnr', 'gloss.doppler',
 ];
 
 // Sources keep their original titles (not translated).

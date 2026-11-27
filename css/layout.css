@@ -266,5 +266,5 @@ html.js:not(.reduced-motion) .hero:not(.is-revealed) .hero__sub { opacity: 0; }
 }
 @media (max-width: 560px) {
   .stage__hint { display: none; }
-  .stage__buttons { margin-left: auto; }
+  .stage__buttons { margin-left: auto; flex: 0 1 auto; flex-wrap: wrap; }
 }

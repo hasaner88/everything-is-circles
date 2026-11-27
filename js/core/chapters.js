@@ -6,9 +6,9 @@ const loaders = {
   phasor: () => import('../chapters/c2-phasor.js'),
   harmonics: () => import('../chapters/c3-harmonics.js'),
   draw: () => import('../chapters/c4-draw.js'),
-  // hear:      () => import('../chapters/c5-hear.js'),
-  // compress:  () => import('../chapters/c6-compress.js'),
-  // radar:     () => import('../chapters/c7-radar.js'),
+  hear:      () => import('../chapters/c5-hear.js'),
+  compress:  () => import('../chapters/c6-compress.js'),
+  radar:     () => import('../chapters/c7-radar.js'),
   // quiz:      () => import('../chapters/c8-quiz.js'),
 };
 const started = new Map();

@@ -66,5 +66,42 @@ for (const shape of ['square', 'sawtooth', 'triangle']) {
     `square-wave peak: ${p10.toFixed(4)} (10 terms), ${p50.toFixed(4)} (50), ${p200.toFixed(4)} (200)`);
 }
 
+// 7. DCT: constant block → only DC = 8·value; round trip; energy preserved (orthonormal)
+{
+  const { dct8, idct8, compress, psnr } = await import('../js/math/dct8.js');
+  const flat = new Float64Array(64).fill(10), c = new Float64Array(64);
+  dct8(flat, c);
+  const rest = c.slice(1).reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  ok(close(c[0], 80, 1e-9) && rest < 1e-9, `DCT of a flat block: DC = ${c[0].toFixed(3)}, others ≤ ${rest.toExponential(1)}`);
+  const blk = Float64Array.from({ length: 64 }, (_, i) => Math.sin(i * 1.7) * 50 + (i % 7) * 9);
+  const back = new Float64Array(64);
+  dct8(blk, c); idct8(c, back);
+  let err = 0, e1 = 0, e2 = 0;
+  for (let i = 0; i < 64; i++) { err = Math.max(err, Math.abs(back[i] - blk[i])); e1 += blk[i] ** 2; e2 += c[i] ** 2; }
+  ok(err < 1e-9 && close(e1, e2, 1e-6), `DCT round trip (error ${err.toExponential(1)}), energy ${e1.toFixed(2)} = ${e2.toFixed(2)}`);
+  const img = Float32Array.from({ length: 16 * 16 }, (_, i) => 128 + 60 * Math.sin(i * 0.3));
+  ok(psnr(img, compress(img, 16, 16, 64).out) > 45, 'keeping all 64 coefficients rebuilds the image (PSNR > 45 dB)');
+}
+
+// 8. Doppler: 100 km/h at 24.125 GHz → ≈ 4.47 kHz
+{
+  const { dopplerShift } = await import('../js/math/doppler.js');
+  const f = dopplerShift(100 / 3.6, 24.125e9);
+  ok(close(f, 4471, 2), `Doppler shift at 100 km/h, 24.125 GHz: ${f.toFixed(1)} Hz`);
+}
+
+// 9. Peak finder with parabolic interpolation, and note names
+{
+  const { spectralPeak, noteOf } = await import('../js/core/audio.js');
+  const fs = 48000, n = 4096, f0 = 1234.5;
+  const re = Float64Array.from({ length: n }, (_, i) => Math.sin((2 * Math.PI * f0 * i) / fs) * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / n)));
+  const im = new Float64Array(n);
+  fft(re, im);
+  const db = Float32Array.from({ length: n / 2 }, (_, k) => 20 * Math.log10(Math.hypot(re[k], im[k]) + 1e-12));
+  const p = spectralPeak(db, fs, n, 100, 5000);
+  ok(Math.abs(p.freq - f0) < 2, `peak of a ${f0} Hz tone found at ${p.freq.toFixed(1)} Hz (bin width ${(fs / n).toFixed(1)} Hz)`);
+  ok(noteOf(440).name === 'A4' && noteOf(261.63).name === 'C4', 'note names: 440 Hz = A4, 261.63 Hz = C4');
+}
+
 console.log(fails ? `\n${fails} test(s) failed.` : '\nAll math tests passed.');
 process.exit(fails ? 1 : 0);
