@@ -152,6 +152,52 @@
   .hero .deeper { order: 6; }
 }
 
-/* ───────────── Quiz (pass e) ───────────── */
-.quiz { grid-column: 1 / span 8; margin-top: var(--s-6); }
+/* ───────────── VIII. Ten puzzles ───────────── */
+.quiz { grid-column: 1 / span 9; margin-top: var(--s-7); }
 @media (max-width: 899.98px) { .quiz { grid-column: 1 / -1; } }
+.quiz__card {
+  display: grid; gap: var(--s-4); padding: var(--s-6);
+  background: var(--enamel-deep); border: 1px solid var(--hair); border-radius: var(--r-plate);
+}
+.quiz__ticks { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.quiz__tick { width: 22px; height: 4px; border-radius: 2px; background: var(--hair-strong); }
+.quiz__tick.is-now { background: var(--ivory-2); }
+.quiz__tick.is-right { background: var(--verdigris); }
+.quiz__tick.is-wrong { background: var(--garnet); }
+.quiz__count { font-family: var(--sans); font-size: var(--fs-14); color: var(--ivory-2); }
+.quiz__q:focus { outline: none; }
+.quiz__q { font-size: var(--fs-25); font-weight: 300; line-height: 1.3; max-width: 40ch; }
+.quiz__figure { width: 100%; max-width: 440px; height: auto; border: 1px solid var(--hair); border-radius: 2px; }
+.quiz__figure--click { cursor: pointer; }
+.quiz__opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+.quiz__opts--two { grid-template-columns: repeat(2, minmax(0, 180px)); }
+.quiz__opts--text { grid-template-columns: 1fr; max-width: 46rem; }
+.quiz__opt {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2);
+  min-height: 48px; padding: var(--s-3); text-align: left;
+  background: transparent; color: var(--ivory); border: 1px solid var(--hair-strong); border-radius: var(--r-control);
+  font-family: var(--sans); font-size: var(--fs-15); line-height: 1.4;
+  transition: border-color var(--t-ui) ease, background-color var(--t-ui) ease, transform var(--t-press) var(--ease-out);
+}
+.quiz__opts--text .quiz__opt { flex-direction: row; align-items: baseline; }
+.quiz__opt:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) { .quiz__opt:not(:disabled):hover { border-color: var(--brass); } }
+.quiz__opt:disabled { cursor: default; opacity: 0.6; }
+.quiz__opt.is-right { border-color: var(--verdigris); background: rgb(98 168 151 / 0.12); opacity: 1; }
+.quiz__opt.is-wrong { border-color: var(--garnet); background: rgb(194 86 108 / 0.12); opacity: 1; }
+.quiz__letter { font-weight: 600; color: var(--brass); flex: none; min-width: 1.2em; }
+.quiz__cv { width: 100%; height: auto; display: block; }
+.quiz__cv--img { image-rendering: pixelated; max-width: 180px; }
+.quiz__dial { max-width: 440px; }
+.quiz__feedback { font-family: var(--sans); font-size: var(--fs-15); line-height: 1.5; color: var(--ivory-2); min-height: 1.5em; max-width: 60ch; }
+.quiz__feedback.is-right strong { color: var(--verdigris); }
+.quiz__feedback.is-wrong strong { color: var(--garnet); }
+.quiz__next { justify-self: start; }
+.quiz__missed { padding-left: 1.1em; font-family: var(--sans); font-size: var(--fs-15); line-height: 1.5; color: var(--ivory-2); }
+.quiz__missed li + li { margin-top: var(--s-2); }
+.quiz__missed a { color: var(--brass); }
+@media (max-width: 559.98px) {
+  .quiz__card { padding: var(--s-4); }
+  .quiz__opts { grid-template-columns: 1fr; }
+  .quiz__opts--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

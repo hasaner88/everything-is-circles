@@ -9,7 +9,7 @@ const loaders = {
   hear:      () => import('../chapters/c5-hear.js'),
   compress:  () => import('../chapters/c6-compress.js'),
   clean:     () => import('../chapters/c7-clean.js'),
-  // quiz:      () => import('../chapters/c8-quiz.js'),
+  quiz:      () => import('../chapters/c8-quiz.js'),
 };
 const started = new Map();
 
