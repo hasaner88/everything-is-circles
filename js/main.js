@@ -6,6 +6,7 @@ import { initTooltips } from './core/tooltips.js';
 import { state, setPaused, setSound, on, toast } from './core/settings.js';
 import { glossaryKeys, sources } from '../i18n/dictionary.js';
 import { initLazyChapters } from './core/chapters.js';
+import { initDeeper } from './core/deeper.js';
 
 
 function renderGlossary() {
@@ -62,6 +63,7 @@ function boot() {
   initTooltips();
   initToggles();
   initLazyChapters();
+  initDeeper();
   apply();
   requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-ready')));
   // the hero title draws in with the orrery; never leave it hidden if 3D is slow or fails

@@ -123,6 +123,35 @@
   .instrument-canvas.is-brush { cursor: cell; }
 }
 
+/* ───────────── Go deeper (one per chapter) ───────────── */
+.deeper { grid-column: 1 / span 8; margin-top: var(--s-6); border-top: 1px solid var(--hair); }
+.deeper > summary {
+  display: flex; align-items: center; gap: var(--s-3);
+  min-height: 48px; padding: var(--s-3) 0; cursor: pointer; list-style: none;
+  font-family: var(--sans); font-size: var(--fs-15); color: var(--brass);
+}
+.deeper > summary::-webkit-details-marker { display: none; }
+.deeper > summary::before {
+  content: ""; width: 7px; height: 7px; flex: none;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg); transition: transform var(--t-ui) var(--ease-out);
+}
+.deeper[open] > summary::before { transform: rotate(45deg); }
+.deeper > summary:hover { color: #D6B272; }
+.deeper__body { max-width: var(--measure); padding-bottom: var(--s-5); color: var(--ivory-2); }
+.deeper__body p + p { margin-top: var(--s-4); }
+.deeper__body em { color: var(--ivory); }
+.deeper__body code { font-size: 0.85em; color: var(--ivory); }
+.deeper__read { margin-top: var(--s-5); font-family: var(--sans); font-size: var(--fs-15); font-weight: 600; color: var(--ivory); }
+.deeper__links { margin-top: var(--s-2); padding-left: 1.1em; font-family: var(--sans); font-size: var(--fs-15); }
+.deeper__links li + li { margin-top: var(--s-1); }
+.deeper__links a { color: var(--brass); text-underline-offset: 0.2em; }
+.hero .deeper { margin-top: var(--s-5); }
+@media (max-width: 899.98px) {
+  .deeper { grid-column: 1 / -1; }
+  .hero .deeper { order: 6; }
+}
+
 /* ───────────── Quiz (pass e) ───────────── */
 .quiz { grid-column: 1 / span 8; margin-top: var(--s-6); }
 @media (max-width: 899.98px) { .quiz { grid-column: 1 / -1; } }
