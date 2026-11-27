@@ -1,3 +1,90 @@
-/* Chapter-specific instrument styles are added per pass (II–VIII). */
+/* ───────────── Instruments (chapters II–VII) ─────────────
+   A well holds the view (canvas + stage bar) and a panel with the formula and controls.
+   Brass = what you set, verdigris = what comes out, garnet = overshoot / error. */
+.inst {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(17rem, 4fr);
+  grid-template-areas: "view panel";
+}
+.inst__view {
+  grid-area: view;
+  position: relative; margin: 0;
+  min-height: clamp(360px, 52svh, 540px);
+  border-right: 1px solid var(--hair);
+}
+.instrument-canvas {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  touch-action: pan-y; border-radius: var(--r-plate);
+}
+.instrument-canvas:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.instrument-canvas.is-drawing { touch-action: none; }   /* a finger draws instead of scrolling */
+@media (hover: hover) and (pointer: fine) {
+  .instrument-canvas.is-drawing, .instrument-canvas.is-drawing:active { cursor: crosshair; }
+  .instrument-canvas.is-handle { cursor: grab; }
+}
+
+.inst__panel {
+  grid-area: panel;
+  display: flex; flex-direction: column; gap: var(--s-5);
+  padding: var(--s-5) var(--s-5) var(--s-6);
+}
+.formula--main { color: var(--ivory); font-size: var(--fs-17); margin-bottom: calc(var(--s-2) * -1); }
+.formula--main .katex-display { margin: 0; text-align: left; }
+.formula--main .katex-display > .katex { text-align: left; }
+.formula .t-A, .formula .t-f, .formula .t-phi, .formula .t-N {
+  transition: color 600ms var(--ease-out);
+}
+.formula[data-lit~="A"] .t-A, .formula[data-lit~="f"] .t-f,
+.formula[data-lit~="phi"] .t-phi, .formula[data-lit~="N"] .t-N {
+  color: var(--brass); transition-duration: 120ms;
+}
+.inst__now {
+  margin-top: calc(var(--s-3) * -1);
+  font-family: var(--sans); font-size: var(--fs-14); color: var(--ivory-2);
+  font-variant-numeric: tabular-nums;
+}
+.inst__readout {
+  font-family: var(--sans); font-size: var(--fs-15); line-height: 1.45; color: var(--ivory-2);
+  font-variant-numeric: tabular-nums;
+}
+.inst__readout--peak { display: flex; align-items: center; gap: var(--s-2); }
+.inst__actions, .inst__chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.control--seg { gap: var(--s-2); }
+.control--seg .seg { justify-self: start; }
+
+/* Chapter IV: wider view, spectrum strip under the drawing */
+.inst--draw {
+  grid-template-columns: minmax(0, 9fr) minmax(17rem, 4fr);
+  grid-template-areas: "view panel" "spectrum panel" "caption panel";
+  grid-template-rows: 1fr auto auto;   /* the drawing grows to the panel's height */
+}
+.inst--draw .inst__view { min-height: clamp(380px, 60svh, 620px); }
+.inst__spectrum {
+  grid-area: spectrum; display: block; width: 100%; height: 104px;
+  margin-top: 0; padding: 0;   /* no padding: it would stretch the canvas drawing */
+  border-right: 1px solid var(--hair); border-top: 1px solid var(--hair);
+}
+.inst__caption {
+  grid-area: caption;
+  padding: var(--s-1) var(--s-5) var(--s-4);
+  border-right: 1px solid var(--hair);
+  font-family: var(--sans); font-size: var(--fs-14); color: var(--ivory-3);
+}
+
+@media (max-width: 899.98px) {
+  .inst, .inst--draw {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "view" "panel";
+    grid-template-rows: auto;
+  }
+  .inst--draw { grid-template-areas: "view" "spectrum" "caption" "panel"; }
+  .inst__view { min-height: 340px; border-right: 0; border-bottom: 1px solid var(--hair); }
+  .inst--draw .inst__view { min-height: min(70svh, 460px); }
+  .inst__spectrum, .inst__caption { border-right: 0; }
+  .inst__caption { border-bottom: 1px solid var(--hair); }
+  .inst__panel { padding: var(--s-5) var(--s-4) var(--s-6); }
+}
+
+/* ───────────── Quiz (pass e) ───────────── */
 .quiz { grid-column: 1 / span 8; margin-top: var(--s-6); }
 @media (max-width: 899.98px) { .quiz { grid-column: 1 / -1; } }

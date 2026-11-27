@@ -13,7 +13,8 @@ import { makePlateTexture, makeBrushedRoughness } from './engraving-texture.js';
 export const PLATE_R = 5.4;
 const REACH = 4.15;          // the figure is scaled so its largest possible reach is this
 const Y0 = 0.62;             // height of the first arm above the plate
-const DY = 0.24;             // height step between stacked arms
+const DY_MAX = 0.24;         // height step between stacked arms (smaller when there are many)
+const STACK = 2.6;           // tallest the stack of arms may get
 const CURVE_SAMPLES = 2048;  // one full period of the closed curve
 const TAIL = 240;            // samples in the bright tail
 const TAIL_SPAN = 0.14;      // tail length as a fraction of the period
@@ -80,7 +81,8 @@ export function createOrrery(renderer) {
 
   const barGeo = new THREE.BoxGeometry(1, 0.07, 0.15).translate(0.5, 0, 0);
   const bossGeo = new THREE.CylinderGeometry(0.14, 0.14, 0.11, 32);
-  const pinGeo = new THREE.CylinderGeometry(0.042, 0.042, DY, 16).translate(0, DY / 2, 0);
+  let pinGeo = null;
+  let DY = DY_MAX;
 
   const bead = new THREE.Mesh(
     new THREE.SphereGeometry(0.11, 24, 16),
@@ -130,6 +132,9 @@ export function createOrrery(renderer) {
   function setTerms(next) {
     disposeArms();
     terms = next.map((t) => ({ f: t.f, r: t.r, p: t.p || 0 }));
+    DY = Math.min(DY_MAX, STACK / Math.max(1, terms.length));
+    pinGeo?.dispose();
+    pinGeo = new THREE.CylinderGeometry(0.042, 0.042, DY, 16).translate(0, DY / 2, 0);
     const total = terms.reduce((s, t) => s + Math.abs(t.r), 0) || 1;
     scale = REACH / total;
     terms.forEach((t, i) => {

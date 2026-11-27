@@ -5,19 +5,8 @@ import { initScale } from './core/scale.js';
 import { initTooltips } from './core/tooltips.js';
 import { state, setPaused, setSound, on, toast } from './core/settings.js';
 import { glossaryKeys, sources } from '../i18n/dictionary.js';
+import { initLazyChapters } from './core/chapters.js';
 
-// Chapters are initialised only when they come near the viewport.
-// Each module exports init(sectionElement) and is added in later passes.
-const chapterModules = {
-  orrery:    () => import('./chapters/c1-orrery.js'),
-  // phasor:    () => import('./chapters/c2-phasor.js'),
-  // harmonics: () => import('./chapters/c3-harmonics.js'),
-  // draw:      () => import('./chapters/c4-draw.js'),
-  // hear:      () => import('./chapters/c5-hear.js'),
-  // compress:  () => import('./chapters/c6-compress.js'),
-  // radar:     () => import('./chapters/c7-radar.js'),
-  // quiz:      () => import('./chapters/c8-quiz.js'),
-};
 
 function renderGlossary() {
   const dl = document.getElementById('glossary');
@@ -59,18 +48,6 @@ function initToggles() {
     toast(t(state.paused ? 'ui.paused' : 'ui.resumed'));
   });
   sync();
-}
-
-function initLazyChapters() {
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      io.unobserve(e.target);
-      const loader = chapterModules[e.target.id];
-      loader?.().then((m) => m.init(e.target)).catch((err) => console.error(`[${e.target.id}]`, err));
-    }
-  }, { rootMargin: '60% 0px' });
-  document.querySelectorAll('[data-chapter]').forEach((s) => io.observe(s));
 }
 
 function boot() {

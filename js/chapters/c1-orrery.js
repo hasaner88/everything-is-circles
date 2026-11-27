@@ -13,8 +13,9 @@ import { makeEngageable } from '../core/view-controls.js';
 import { state, on } from '../core/settings.js';
 
 const FOV = 35;
-const PERIOD = 60;                   // seconds for one full period of the figure
-const OMEGA = (Math.PI * 2) / PERIOD;
+const PERIOD = 60;                   // seconds for one full period of the default figure
+const DRAWING_PERIOD = 24;           // a visitor's drawing loops faster, so it appears while they watch
+let period = PERIOD;
 const DEFAULT_PHI = THREE.MathUtils.degToRad(40);    // from vertical
 const DEFAULT_THETA = THREE.MathUtils.degToRad(24);
 const TARGET = new THREE.Vector3(0, 0.35, 0);
@@ -204,12 +205,12 @@ export function init(section) {
       cam.lookAt(tgt);
 
       const traceT = clock - intro.traceAt;
-      const theta = traceT * OMEGA;
+      const theta = (traceT * Math.PI * 2) / period;
       orrery.pose({
         theta,
         swing: intro.swing,
         collapse: smooth(0.25, 0.7, scrollP),
-        drawn: traceT > 0 ? traceT / PERIOD : 0,
+        drawn: traceT > 0 ? traceT / period : 0,
         trace: 1 - smooth(0.3, 0.65, scrollP),
       });
       renderer.render(orrery.scene, cam);
@@ -246,8 +247,13 @@ export function init(section) {
     window.__orrery = { skip(sec) { clock += sec; task.invalidate(); }, get clock() { return clock; } };
   }
 
+  const btnRestore = stage.querySelector('[data-action="restore"]');
+  btnRestore.addEventListener('click', () => { api.load(DEFAULT_FIGURE); btnRestore.hidden = true; });
+
   api = {
     load(terms) {
+      btnRestore.hidden = terms === DEFAULT_FIGURE;
+      period = terms === DEFAULT_FIGURE ? PERIOD : DRAWING_PERIOD;
       orrery.setTerms(terms);
       intro.swing = terms.map(() => 1);
       intro.traceAt = clock;

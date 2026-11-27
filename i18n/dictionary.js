@@ -32,12 +32,19 @@ export const dict = {
   'ui.resumed': { en: 'Animations running', pl: 'Animacje działają', tr: 'Animasyonlar çalışıyor' },
 
   // ───────────── Views (shared by every canvas / 3D view) ─────────────
+  'ui.play': { en: 'Play', pl: 'Odtwórz', tr: 'Oynat' },
+  'ui.pause': { en: 'Pause', pl: 'Pauza', tr: 'Duraklat' },
   'view.reset': { en: 'Reset view', pl: 'Resetuj widok', tr: 'Görünümü sıfırla' },
   'view.autorotate': { en: 'Auto-rotate', pl: 'Autoobrót', tr: 'Kendiliğinden dön' },
   'view.hintOrbit': {
     en: 'Drag to rotate. Click, then scroll or pinch to zoom.',
     pl: 'Przeciągnij, aby obrócić. Kliknij, a potem przewiń lub zsuń palce, aby przybliżyć.',
     tr: 'Döndürmek için sürükle. Yakınlaştırmak için tıkla, sonra kaydır ya da iki parmakla aç.',
+  },
+  'view.hintPan': {
+    en: 'Drag to move. Click, then scroll or pinch to zoom.',
+    pl: 'Przeciągnij, aby przesunąć. Kliknij, a potem przewiń lub zsuń palce, aby przybliżyć.',
+    tr: 'Kaydırmak için sürükle. Yakınlaştırmak için tıkla, sonra tekerleği çevir ya da iki parmakla aç.',
   },
   'view.engageHint': {
     en: 'Click the view first, then scroll to zoom',
@@ -69,6 +76,7 @@ export const dict = {
     tr: 'Antik gökbilimciler gezegenleri, başka çemberlerin üzerinde dönen çemberlerle anlattı. Fourier ise her sinyalin, ister bir ses ister bir çizim ya da bir radar yankısı olsun, aynı şekilde kurulduğunu gösterdi. Önce makineyi çevir, sonra parçalarına ayır.',
   },
   'hero.start': { en: 'Start the story', pl: 'Zacznij opowieść', tr: 'Hikâyeye başla' },
+  'hero.restore': { en: 'Back to the planet', pl: 'Wróć do planety', tr: 'Gezegene dön' },
   'hero.canvasLabel': {
     en: 'Three-dimensional orrery: a chain of brass arms on turning circles whose tip draws a glowing curve. Drag to rotate; click, then scroll or pinch to zoom; press 0 to reset the view.',
     pl: 'Trójwymiarowe planetarium: łańcuch mosiężnych ramion na obracających się okręgach, których koniec rysuje świecącą krzywą. Przeciągnij, aby obrócić; kliknij, a potem przewiń lub zsuń palce, aby przybliżyć; naciśnij 0, aby zresetować widok.',
@@ -83,6 +91,26 @@ export const dict = {
     tr: `Dönen bir tekerleğin üstüne bir nokta koy ve yalnızca ne kadar yüksekte olduğuna bak. Yukarı, aşağı, yine yukarı: bu gölge bir ${term('sine', 'sinüs dalgası')}. Onu tamamen üç sayı belirler: tekerleğin ne kadar hızlı döndüğü, ne kadar büyük olduğu ve noktanın nereden başladığı.`,
   },
 
+  'c2.canvasLabel': {
+    en: 'A brass arm turns on a circle; its height is drawn over time as a green wave to the right. Drag the brass dot to change size and starting angle.',
+    pl: 'Mosiężne ramię obraca się po okręgu; jego wysokość w czasie rysuje po prawej zieloną falę. Przeciągnij mosiężną kropkę, aby zmienić wielkość i kąt początkowy.',
+    tr: 'Pirinç bir kol bir çember üzerinde döner; yüksekliği zamanla sağda yeşil bir dalga olarak çizilir. Boyutu ve başlangıç açısını değiştirmek için pirinç noktayı sürükle.',
+  },
+  'c2.freq': { en: 'Frequency f', pl: 'Częstotliwość f', tr: 'Frekans f' },
+  'c2.amp': { en: 'Amplitude A', pl: 'Amplituda A', tr: 'Genlik A' },
+  'c2.phase': { en: 'Phase φ', pl: 'Faza φ', tr: 'Faz φ' },
+  'c2.hint': {
+    en: 'Drag the brass dot. Click the view, then scroll to zoom.',
+    pl: 'Przeciągnij mosiężną kropkę. Kliknij widok i przewiń, aby przybliżyć.',
+    tr: 'Pirinç noktayı sürükle. Yakınlaştırmak için görünüme tıkla, sonra kaydır.',
+  },
+  'c2.period': {
+    en: 'One full turn takes {s} s. That is the period, 1 / f.',
+    pl: 'Pełny obrót trwa {s} s. To jest okres, 1 / f.',
+    tr: 'Tam bir tur {s} sn sürer. Buna periyot denir: 1 / f.',
+  },
+  'c2.ago': { en: '{s} s ago', pl: '{s} s temu', tr: '{s} sn önce' },
+
   // ───────────── III. Harmonics ─────────────
   'c3.title': { en: 'Add circles, get corners', pl: 'Więcej okręgów, ostrzejsze kanty', tr: 'Çember ekle, köşe çıksın' },
   'c3.lede': {
@@ -91,12 +119,89 @@ export const dict = {
     tr: `Tek bir çember yalnızca yumuşak dalgalar çizer. Ucuna daha küçük ve daha hızlı bir çember tak, sonra bir tane daha; uç köşeler çizmeye başlar. Yeterince ${term('harmonic', 'harmonik')} ile kare dalgaya istediğin kadar yaklaşırsın. Geriye her sıçramada inatla duran küçük bir sivri tepe kalır.`,
   },
 
+  'c3.canvasLabel': {
+    en: 'A chain of brass circles, each smaller and faster than the last. The tip’s height draws a green wave next to the ideal wave; where the sum overshoots, the line turns red.',
+    pl: 'Łańcuch mosiężnych okręgów, każdy mniejszy i szybszy od poprzedniego. Wysokość końcówki rysuje zieloną falę obok fali idealnej; tam, gdzie suma przestrzeliwuje, linia robi się czerwona.',
+    tr: 'Her biri bir öncekinden küçük ve hızlı pirinç çemberlerden bir zincir. Ucun yüksekliği, ideal dalganın yanında yeşil bir dalga çizer; toplamın hedefi aştığı yerlerde çizgi kırmızıya döner.',
+  },
+  'c3.shape': { en: 'Target wave', pl: 'Fala docelowa', tr: 'Hedef dalga' },
+  'c3.square': { en: 'Square', pl: 'Prostokątna', tr: 'Kare' },
+  'c3.sawtooth': { en: 'Sawtooth', pl: 'Piłokształtna', tr: 'Testere dişi' },
+  'c3.triangle': { en: 'Triangle', pl: 'Trójkątna', tr: 'Üçgen' },
+  'c3.circles': { en: 'Circles N', pl: 'Liczba okręgów N', tr: 'Çember sayısı N' },
+  'c3.showEach': { en: 'Show each circle’s wave', pl: 'Pokaż falę każdego okręgu', tr: 'Her çemberin dalgasını göster' },
+  'c3.peak': {
+    en: 'Highest point of the sum: {v}. It overshoots the target by {p} % of the jump.',
+    pl: 'Najwyższy punkt sumy: {v}. Przestrzeliwuje cel o {p} % wysokości skoku.',
+    tr: 'Toplamın en yüksek noktası: {v}. Hedefi, sıçramanın %{p} kadarı aşıyor.',
+  },
+  'c3.peakSmooth': {
+    en: 'Highest point of the sum: {v}. The triangle has no jumps, so nothing overshoots.',
+    pl: 'Najwyższy punkt sumy: {v}. Fala trójkątna nie ma skoków, więc nic nie przestrzeliwuje.',
+    tr: 'Toplamın en yüksek noktası: {v}. Üçgen dalgada sıçrama yok, bu yüzden hiçbir yer hedefi aşmıyor.',
+  },
+
   // ───────────── IV. Draw anything ─────────────
   'c4.title': { en: 'Draw anything', pl: 'Narysuj cokolwiek', tr: 'İstediğini çiz' },
   'c4.lede': {
     en: `Now the real trick. Draw any closed shape and the computer finds the circles that redraw it, each with its own size, speed and starting angle. A handful of circles gives a blurry sketch; keep adding and your own line comes back.`,
     pl: `Teraz właściwa sztuczka. Narysuj dowolny zamknięty kształt, a komputer znajdzie okręgi, które go odtworzą, każdy z własną wielkością, prędkością i kątem początkowym. Kilka okręgów daje rozmyty szkic; dodawaj kolejne, a wróci twoja własna linia.`,
     tr: `Şimdi asıl numara. Kapalı herhangi bir şekil çiz; bilgisayar onu yeniden çizecek çemberleri bulur, her birinin kendi boyutu, hızı ve başlangıç açısıyla. Birkaç çember bulanık bir taslak verir; ekledikçe kendi çizgin geri gelir.`,
+  },
+
+  'c4.canvasLabel': {
+    en: 'Drawing board. Your line is shown faintly; a chain of brass circles redraws it in green.',
+    pl: 'Tablica do rysowania. Twoja linia jest blada; łańcuch mosiężnych okręgów rysuje ją na nowo na zielono.',
+    tr: 'Çizim tahtası. Senin çizgin soluk görünür; pirinç çemberlerden bir zincir onu yeşille yeniden çizer.',
+  },
+  'c4.mode': { en: 'Your finger or mouse', pl: 'Palec lub mysz', tr: 'Parmağın ya da faren' },
+  'c4.modeDraw': { en: 'Draws', pl: 'Rysuje', tr: 'Çizsin' },
+  'c4.modeMove': { en: 'Moves the view', pl: 'Przesuwa widok', tr: 'Görünümü kaydırsın' },
+  'c4.presets': { en: 'Or start from', pl: 'Albo zacznij od', tr: 'Ya da şuradan başla' },
+  'c4.preset.star': { en: 'Star', pl: 'Gwiazda', tr: 'Yıldız' },
+  'c4.preset.heart': { en: 'Heart', pl: 'Serce', tr: 'Kalp' },
+  'c4.preset.cat': { en: 'Cat', pl: 'Kot', tr: 'Kedi' },
+  'c4.preset.vizja': { en: 'VIZJA', pl: 'VIZJA', tr: 'VIZJA' },
+  'c4.clear': { en: 'Clear', pl: 'Wyczyść', tr: 'Temizle' },
+  'c4.circles': { en: 'Circles used', pl: 'Użyte okręgi', tr: 'Kullanılan çember' },
+  'c4.sortBySize': { en: 'Largest circles first', pl: 'Najpierw największe okręgi', tr: 'Önce en büyük çemberler' },
+  'c4.speed': { en: 'Speed', pl: 'Prędkość', tr: 'Hız' },
+  'c4.send': { en: 'Send to the orrery', pl: 'Wyślij do planetarium', tr: 'Gezegen makinesine gönder' },
+  'c4.sent': {
+    en: 'Your drawing is now on the orrery’s arms.',
+    pl: 'Twój rysunek jest teraz na ramionach planetarium.',
+    tr: 'Çizimin artık gezegen makinesinin kollarında.',
+  },
+  'c4.noOrrery': {
+    en: 'The 3D orrery is not available in this browser.',
+    pl: 'Trójwymiarowe planetarium nie działa w tej przeglądarce.',
+    tr: '3B gezegen makinesi bu tarayıcıda çalışmıyor.',
+  },
+  'c4.hintDraw': {
+    en: 'Draw one line without lifting. Let go and the circles take over.',
+    pl: 'Narysuj jedną linię bez odrywania. Puść, a okręgi przejmą rysowanie.',
+    tr: 'Kaldırmadan tek bir çizgi çiz. Bırakınca çizimi çemberler devralır.',
+  },
+  'c4.tooShort': {
+    en: 'That line is too short. Draw a bigger shape.',
+    pl: 'Ta linia jest za krótka. Narysuj większy kształt.',
+    tr: 'Bu çizgi çok kısa. Daha büyük bir şekil çiz.',
+  },
+  'c4.empty': { en: 'Draw something here', pl: 'Narysuj tu coś', tr: 'Buraya bir şey çiz' },
+  'c4.kept': {
+    en: '{n} of {total} circles. Together they carry {p} % of the drawing’s energy (the sum of squared radii).',
+    pl: '{n} z {total} okręgów. Razem niosą {p} % energii rysunku (sumy kwadratów promieni).',
+    tr: '{total} çemberden {n} tanesi. Birlikte çizimin enerjisinin %{p} kadarını taşıyorlar (yarıçap karelerinin toplamı).',
+  },
+  'c4.spectrumLabel': {
+    en: 'Bar chart of circle sizes by speed. Circles in use are brass.',
+    pl: 'Wykres słupkowy wielkości okręgów według prędkości. Użyte okręgi są mosiężne.',
+    tr: 'Çember boyutlarının hıza göre çubuk grafiği. Kullanılan çemberler pirinç renginde.',
+  },
+  'c4.spectrumCaption': {
+    en: 'Size of each circle (square-root scale) by turns per loop, from −48 to +48. Brass bars are in use.',
+    pl: 'Wielkość każdego okręgu (skala pierwiastkowa) według liczby obrotów na pętlę, od −48 do +48. Mosiężne słupki są w użyciu.',
+    tr: 'Her çemberin boyutu (karekök ölçeği), tur başına dönüş sayısına göre, −48’den +48’e. Pirinç çubuklar kullanımda.',
   },
 
   // ───────────── V. Hear it ─────────────
