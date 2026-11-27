@@ -1,8 +1,8 @@
-// EN / PL / TR. All strings live in i18n/dictionary.js as { key: { en, pl, tr } }.
+// Seven languages. All strings live in i18n/dictionary.js as { key: { en, pl, tr, de, es, fr, uk } }.
 import { dict } from '../../i18n/dictionary.js';
 import { load, save, emit } from './settings.js';
 
-export const LANGS = ['en', 'pl', 'tr'];
+export const LANGS = ['en', 'pl', 'tr', 'de', 'es', 'fr', 'uk'];
 let lang = 'en';
 
 export function getLang() { return lang; }
@@ -19,9 +19,10 @@ export function t(key, vars) {
   return s;
 }
 
-/** Locale-aware number formatting (PL and TR use a decimal comma). */
+/** Locale-aware number formatting (most of these languages use a decimal comma). */
+const LOCALES = { en: 'en-GB', pl: 'pl-PL', tr: 'tr-TR', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', uk: 'uk-UA' };
 export function num(value, digits = 0) {
-  const loc = { en: 'en-GB', pl: 'pl-PL', tr: 'tr-TR' }[lang];
+  const loc = LOCALES[lang];
   return new Intl.NumberFormat(loc, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
 }
 
@@ -43,7 +44,8 @@ export function setLang(next, { persist = true } = {}) {
   document.documentElement.lang = next;
   document.title = t('meta.title');
   document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
-  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
+  const select = document.getElementById('lang-select');
+  if (select) select.value = next;
   if (persist) save('lang', next);
   apply();
   emit('langchange', next);
@@ -52,8 +54,6 @@ export function setLang(next, { persist = true } = {}) {
 export function initI18n() {
   const fromUrl = new URLSearchParams(location.search).get('lang');
   const initial = LANGS.includes(fromUrl) ? fromUrl : load('lang', 'en');
-  document.querySelectorAll('[data-lang]').forEach((b) => {
-    b.addEventListener('click', () => setLang(b.dataset.lang));
-  });
+  document.getElementById('lang-select')?.addEventListener('change', (e) => setLang(e.target.value));
   setLang(initial, { persist: LANGS.includes(fromUrl) });
 }

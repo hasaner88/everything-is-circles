@@ -11,12 +11,12 @@ let problems = 0;
 const report = (msg) => { problems++; console.log('  ✗ ' + msg); };
 
 for (const [key, v] of Object.entries(dict)) {
-  for (const l of ['en', 'pl', 'tr']) {
+  for (const l of ['en', 'pl', 'tr', 'de', 'es', 'fr', 'uk']) {
     if (typeof v[l] !== 'string' || !v[l].trim()) report(`${key}: missing "${l}"`);
   }
   // the same {placeholders} in every language
   const ph = (s) => [...(s || '').matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
-  if (ph(v.en) !== ph(v.pl) || ph(v.en) !== ph(v.tr)) report(`${key}: placeholders differ`);
+  if (['pl', 'tr', 'de', 'es', 'fr', 'uk'].some((l) => ph(v.en) !== ph(v[l]))) report(`${key}: placeholders differ`);
 }
 for (const g of glossaryKeys) {
   if (!dict[g + '.term'] || !dict[g + '.def']) report(`${g}: glossary needs .term and .def`);
@@ -42,5 +42,5 @@ for (const m of readFileSync(join(root, 'i18n/dictionary.js'), 'utf8').matchAll(
 }
 for (const k of used) if (!dict[k]) report(`used but not defined: ${k}`);
 
-console.log(problems ? `\n${problems} problem(s).` : `i18n OK: ${Object.keys(dict).length} keys × 3 languages.`);
+console.log(problems ? `\n${problems} problem(s).` : `i18n OK: ${Object.keys(dict).length} keys × 7 languages.`);
 process.exit(problems ? 1 : 0);

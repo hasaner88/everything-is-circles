@@ -42,16 +42,26 @@
 @media (hover: hover) and (pointer: fine) { .icon-btn:hover { color: var(--ivory); } }
 
 /* ───────────── Language switch ───────────── */
-.lang { display: inline-flex; padding: 2px; border: 1px solid var(--hair); border-radius: 999px; margin-right: var(--s-2); }
-.lang__btn {
-  min-width: 40px; min-height: 36px; padding: 0 var(--s-2);
-  background: none; border: 0; border-radius: 999px;
-  font-family: var(--sans); font-size: var(--fs-14); color: var(--ivory-2); letter-spacing: 0.02em;
-  transition: background-color var(--t-ui) ease, color var(--t-ui) ease;
+.lang {
+  position: relative; display: inline-flex; align-items: center;
+  border: 1px solid var(--hair); border-radius: 999px; margin-right: var(--s-2);
+  color: var(--brass);
+  transition: border-color var(--t-ui) ease;
 }
-.lang__btn[aria-pressed="true"] { background: var(--brass); color: var(--enamel-deep); font-weight: 600; }
-@media (hover: hover) and (pointer: fine) { .lang__btn[aria-pressed="false"]:hover { color: var(--ivory); } }
-@media (pointer: coarse) { .lang__btn { min-height: 40px; } }
+.lang:focus-within { border-color: var(--brass-dim); }
+.lang__globe { position: absolute; left: 11px; width: 17px; height: 17px; pointer-events: none; }
+.lang__select {
+  -webkit-appearance: none; appearance: none;
+  min-height: 38px; padding: 0 30px 0 34px;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23CBA45E' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center / 10px 7px;
+  border: 0; border-radius: 999px;
+  font-family: var(--sans); font-size: var(--fs-14); color: var(--ivory);
+  cursor: pointer;
+}
+.lang__select:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
+.lang__select option { background: var(--enamel-deep); color: var(--ivory); }
+@media (hover: hover) and (pointer: fine) { .lang:hover { border-color: var(--ivory-3); } }
+@media (pointer: coarse) { .lang__select { min-height: 42px; } }
 
 /* ───────────── Info button (ⓘ) and inline terms ───────────── */
 .info {

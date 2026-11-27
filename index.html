@@ -51,11 +51,22 @@
     </a>
 
     <div class="topbar__tools">
-      <div class="lang" role="group" aria-labelledby="lang-label">
-        <span id="lang-label" class="visually-hidden" data-i18n="ui.language">Language</span>
-        <button type="button" class="lang__btn" data-lang="en" lang="en" aria-pressed="true">EN</button>
-        <button type="button" class="lang__btn" data-lang="pl" lang="pl" aria-pressed="false">PL</button>
-        <button type="button" class="lang__btn" data-lang="tr" lang="tr" aria-pressed="false">TR</button>
+      <div class="lang">
+        <label for="lang-select" class="visually-hidden" data-i18n="ui.language">Language</label>
+        <svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <ellipse cx="12" cy="12" rx="3.8" ry="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M3.8 9h16.4M3.8 15h16.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+        <select id="lang-select" class="lang__select">
+          <option value="en" lang="en">English</option>
+          <option value="pl" lang="pl">Polski</option>
+          <option value="tr" lang="tr">Türkçe</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="es" lang="es">Español</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="uk" lang="uk">Українська</option>
+        </select>
       </div>
       <button type="button" class="icon-btn" id="toggle-sound" aria-pressed="false"
               data-i18n-attr="aria-label:ui.sound;title:ui.sound">
