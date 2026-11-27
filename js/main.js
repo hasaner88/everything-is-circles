@@ -9,7 +9,7 @@ import { glossaryKeys, sources } from '../i18n/dictionary.js';
 // Chapters are initialised only when they come near the viewport.
 // Each module exports init(sectionElement) and is added in later passes.
 const chapterModules = {
-  // orrery:    () => import('./chapters/c1-orrery.js'),
+  orrery:    () => import('./chapters/c1-orrery.js'),
   // phasor:    () => import('./chapters/c2-phasor.js'),
   // harmonics: () => import('./chapters/c3-harmonics.js'),
   // draw:      () => import('./chapters/c4-draw.js'),
@@ -87,6 +87,8 @@ function boot() {
   initLazyChapters();
   apply();
   requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-ready')));
+  // the hero title draws in with the orrery; never leave it hidden if 3D is slow or fails
+  setTimeout(() => document.getElementById('orrery')?.classList.add('is-revealed'), 3000);
 }
 
 boot();

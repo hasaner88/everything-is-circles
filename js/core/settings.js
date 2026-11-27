@@ -22,13 +22,15 @@ export function emit(name, detail) {
 }
 
 const rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+// ?motion=full ignores the OS "reduce motion" setting (for presenting on a machine where it is switched on)
+const forceMotion = new URLSearchParams(location.search).get('motion') === 'full';
 export const state = {
-  reducedMotion: rmQuery.matches,
+  reducedMotion: rmQuery.matches && !forceMotion,
   paused: false,          // global "pause animations" toggle
   sound: load('sound', false),
   coarse: window.matchMedia('(pointer: coarse)').matches,
 };
-rmQuery.addEventListener?.('change', (e) => { state.reducedMotion = e.matches; emit('motionchange', state); });
+rmQuery.addEventListener?.('change', (e) => { state.reducedMotion = e.matches && !forceMotion; emit('motionchange', state); });
 
 export function setPaused(v) { state.paused = v; emit('pausechange', v); }
 export function setSound(v) { state.sound = v; save('sound', v); emit('soundchange', v); }

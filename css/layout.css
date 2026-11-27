@@ -74,7 +74,17 @@ main { display: block; }
 .hero__title {
   font-size: var(--fs-80); font-weight: 200; line-height: 0.96; letter-spacing: -0.018em;
 }
-.hero__line { display: block; }
+.hero__line { display: block; width: fit-content; }
+/* Page-load moment: the title is engraved in from left to right after the orrery's arms open.
+   Hidden only when JS runs and motion is allowed; main.js reveals it after 3 s whatever happens. */
+.hero__line, .hero__sub {
+  transition: clip-path 1100ms var(--ease-in-out), opacity 700ms var(--ease-out);
+}
+.hero__line + .hero__line { transition-delay: 160ms; }
+.hero__sub { transition-delay: 520ms; }
+html.js:not(.reduced-motion) .hero:not(.is-revealed) .hero__line { clip-path: inset(-0.2em 100% -0.3em 0); }
+html.js:not(.reduced-motion) .hero:not(.is-revealed) .hero__sub { opacity: 0; }
+.hero.is-revealed .hero__line { clip-path: inset(-0.2em -0.2em -0.3em 0); }
 .hero__line + .hero__line { padding-left: 0.62em; }  /* the second line rides offset, like an arm on its circle */
 .hero__sub {
   margin-top: var(--s-5);
@@ -99,6 +109,12 @@ main { display: block; }
   transition: opacity 600ms var(--ease-out);
 }
 .stage.is-live .stage__poster { opacity: 0; }
+.stage__canvas {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  opacity: 0; transition: opacity 700ms var(--ease-out);
+}
+.stage.is-live .stage__canvas { opacity: 1; }
+.stage.is-fallback .stage__hint, .stage.is-fallback .stage__buttons { display: none; }
 .poster__arms { stroke: var(--brass); stroke-width: 1.5; }
 .poster__arms circle { stroke: var(--brass-dim); }
 .poster__tip { fill: var(--verdigris); stroke: none; }
@@ -110,7 +126,8 @@ main { display: block; }
   pointer-events: none;
 }
 .stage__bar > * { pointer-events: auto; }
-.stage__buttons { display: flex; gap: var(--s-2); flex-wrap: wrap; justify-content: flex-end; }
+.stage__hint { flex: 1 1 auto; min-width: 0; max-width: 34ch; line-height: 1.35; text-shadow: 0 0 3px var(--enamel), 0 0 8px var(--enamel); }
+.stage__buttons { display: flex; gap: var(--s-2); flex: 0 0 auto; justify-content: flex-end; }
 .stage__notice {
   position: absolute; left: 50%; top: 50%; z-index: 3;
   transform: translate(-50%, -50%);
