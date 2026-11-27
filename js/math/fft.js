@@ -48,3 +48,11 @@ export function naiveDft(re, im) {
   }
   return { re: Re, im: Im };
 }
+
+/** Inverse FFT in place: x_n = (1/N) Σ_k X_k e^{+2πi k n / N}  (via conjugation). */
+export function ifft(re, im) {
+  const n = re.length;
+  for (let i = 0; i < n; i++) im[i] = -im[i];
+  fft(re, im);
+  for (let i = 0; i < n; i++) { re[i] /= n; im[i] = -im[i] / n; }
+}

@@ -83,11 +83,22 @@ for (const shape of ['square', 'sawtooth', 'triangle']) {
   ok(psnr(img, compress(img, 16, 16, 64).out) > 45, 'keeping all 64 coefficients rebuilds the image (PSNR > 45 dB)');
 }
 
-// 8. Doppler: 100 km/h at 24.125 GHz → ≈ 4.47 kHz
+// 8. Fourier filter: an all-pass mask gives the signal back; cutting the hum and the
+//    whine (and hiss above the tune) makes the result closer to the clean tune
 {
-  const { dopplerShift } = await import('../js/math/doppler.js');
-  const f = dopplerShift(100 / 3.6, 24.125e9);
-  ok(close(f, 4471, 2), `Doppler shift at 100 km/h, 24.125 GHz: ${f.toFixed(1)} Hz`);
+  const { makeSignals, spectrumOf, applyFilter, snr, bandOf, bandEdge, BANDS } = await import('../js/math/noisy-tune.js');
+  const { tune, noisy } = makeSignals();
+  const X = spectrumOf(noisy);
+  const all = new Float64Array(BANDS).fill(1);
+  const back = applyFilter(X, all);
+  let err = 0;
+  for (let i = 0; i < back.length; i += 97) err = Math.max(err, Math.abs(back[i] - noisy[i]));
+  ok(err < 1e-9, `all-pass filter returns the signal (max error ${err.toExponential(1)})`);
+  const m = new Float64Array(BANDS).fill(1);
+  for (let b = 0; b < BANDS; b++) { const f0 = bandEdge(b), f1 = bandEdge(b + 1); if (f1 < 300 || f0 > 2800) m[b] = 0; }
+  const before = snr(tune, noisy), after = snr(tune, applyFilter(X, m));
+  ok(after > before + 6, `cutting below 300 Hz and above 2.8 kHz: SNR ${before.toFixed(1)} dB → ${after.toFixed(1)} dB`);
+  ok(bandOf(50) < bandOf(300) && bandOf(3000) > bandOf(2800), 'band index grows with frequency');
 }
 
 // 9. Peak finder with parabolic interpolation, and note names

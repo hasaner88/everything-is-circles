@@ -14,9 +14,9 @@ export const dict = {
     tr: 'Her Şey Çemberdir: Batlamyus’tan telefonuna Fourier',
   },
   'meta.description': {
-    en: 'An interactive explainer of Fourier analysis: epicycles, waves, drawing with circles, sound, JPEG compression and Doppler radar.',
-    pl: 'Interaktywne wprowadzenie do analizy Fouriera: epicykle, fale, rysowanie okręgami, dźwięk, kompresja JPEG i radar dopplerowski.',
-    tr: 'Fourier analizine etkileşimli bir giriş: episikller, dalgalar, çemberlerle çizim, ses, JPEG sıkıştırma ve Doppler radarı.',
+    en: 'An interactive explainer of Fourier analysis: epicycles, waves, drawing with circles, sound, JPEG compression and noise filtering.',
+    pl: 'Interaktywne wprowadzenie do analizy Fouriera: epicykle, fale, rysowanie okręgami, dźwięk, kompresja JPEG i filtrowanie szumu.',
+    tr: 'Fourier analizine etkileşimli bir giriş: episikller, dalgalar, çemberlerle çizim, ses, JPEG sıkıştırma ve gürültü filtreleme.',
   },
 
   // ───────────── Interface ─────────────
@@ -59,7 +59,7 @@ export const dict = {
   'nav.c4': { en: 'Draw anything', pl: 'Narysuj cokolwiek', tr: 'İstediğini çiz' },
   'nav.c5': { en: 'Hear it', pl: 'Posłuchaj', tr: 'Dinle' },
   'nav.c6': { en: 'Compress it', pl: 'Kompresja', tr: 'Sıkıştır' },
-  'nav.c7': { en: 'Radar', pl: 'Radar', tr: 'Radar' },
+  'nav.c7': { en: 'Clean it', pl: 'Oczyść to', tr: 'Temizle' },
   'nav.c8': { en: 'Challenge arena', pl: 'Sprawdź się', tr: 'Kendini sına' },
 
   // ───────────── I. Hero ─────────────
@@ -71,9 +71,9 @@ export const dict = {
     tr: 'Batlamyus’tan telefonuna Fourier',
   },
   'hero.lede': {
-    en: 'Ancient astronomers drew the planets with circles riding on circles. Fourier showed that every signal, whether a voice, a drawing or a radar echo, is built the same way. Spin the machine first, then take it apart.',
-    pl: 'Starożytni astronomowie opisywali ruch planet okręgami, które krążą po innych okręgach. Fourier pokazał, że tak samo zbudowany jest każdy sygnał: głos, rysunek czy echo radaru. Najpierw zakręć maszyną, potem rozłóż ją na części.',
-    tr: 'Antik gökbilimciler gezegenleri, başka çemberlerin üzerinde dönen çemberlerle anlattı. Fourier ise her sinyalin, ister bir ses ister bir çizim ya da bir radar yankısı olsun, aynı şekilde kurulduğunu gösterdi. Önce makineyi çevir, sonra parçalarına ayır.',
+    en: 'Ancient astronomers drew the planets with circles riding on circles. Fourier showed that every signal, whether a voice, a drawing or a photo, is built the same way. Spin the machine first, then take it apart.',
+    pl: 'Starożytni astronomowie opisywali ruch planet okręgami, które krążą po innych okręgach. Fourier pokazał, że tak samo zbudowany jest każdy sygnał: głos, rysunek czy zdjęcie. Najpierw zakręć maszyną, potem rozłóż ją na części.',
+    tr: 'Antik gökbilimciler gezegenleri, başka çemberlerin üzerinde dönen çemberlerle anlattı. Fourier ise her sinyalin, ister bir ses ister bir çizim ya da bir fotoğraf olsun, aynı şekilde kurulduğunu gösterdi. Önce makineyi çevir, sonra parçalarına ayır.',
   },
   'hero.start': { en: 'Start the story', pl: 'Zacznij opowieść', tr: 'Hikâyeye başla' },
   'hero.restore': { en: 'Back to the planet', pl: 'Wróć do planety', tr: 'Gezegene dön' },
@@ -307,52 +307,48 @@ export const dict = {
   'c6.before': { en: 'original', pl: 'oryginał', tr: 'asıl' },
   'c6.after': { en: 'compressed', pl: 'skompresowany', tr: 'sıkıştırılmış' },
 
-  // ───────────── VII. Radar ─────────────
-  'c7.title': { en: 'Radar: hearing motion', pl: 'Radar: słyszeć ruch', tr: 'Radar: hareketi duymak' },
-  'c7.lede': {
-    en: `Send a wave at something that moves and the echo comes back at a slightly different frequency: higher if it approaches, lower if it moves away. This is the ${term('doppler', 'Doppler effect')}. A Fourier transform finds the shift, and the shift gives the speed. Traffic speed radars and weather radars work this way.`,
-    pl: `Wyślij falę w stronę czegoś, co się porusza, a echo wróci z nieco inną częstotliwością: wyższą, gdy obiekt się zbliża, i niższą, gdy się oddala. To ${term('doppler', 'efekt Dopplera')}. Transformata Fouriera znajduje to przesunięcie, a z przesunięcia wynika prędkość. Tak działają radarowe mierniki prędkości i radary pogodowe.`,
-    tr: `Hareket eden bir şeye dalga gönder; yankı biraz farklı bir frekansla geri döner: yaklaşıyorsa daha yüksek, uzaklaşıyorsa daha düşük. Buna ${term('doppler', 'Doppler etkisi')} denir. Fourier dönüşümü bu kaymayı bulur, kayma da hızı verir. Trafik hız radarları ve hava durumu radarları böyle çalışır.`,
-  },
+  // ───────────── VII. Clean it ─────────────
 
+
+  'c7.title': { en: 'Clean it', pl: 'Oczyść to', tr: 'Temizle' },
+  'c7.lede': {
+    en: `A recording catches more than the music: the 50 Hz hum of the mains, a whine from some electronics, a hiss of noise. In the ${term('spectrum', 'spectrum')} each of them sits at its own frequencies, apart from the notes. Paint over them to switch them off, and the inverse Fourier transform builds the cleaned sound. This is a ${term('filter', 'filter')}; audio editors and phone calls use related ideas.`,
+    pl: `Nagranie łapie więcej niż muzykę: brum sieci 50 Hz, pisk jakiejś elektroniki, syk szumu. W ${term('spectrum', 'widmie')} każdy z nich leży na własnych częstotliwościach, z dala od nut. Zamaluj je, aby je wyłączyć, a odwrotna transformata Fouriera zbuduje oczyszczony dźwięk. To jest ${term('filter', 'filtr')}; podobne pomysły wykorzystują edytory dźwięku i rozmowy telefoniczne.`,
+    tr: `Bir kayıt müzikten fazlasını yakalar: şebekenin 50 Hz uğultusu, bir cihazın tiz ötüşü, cızırtı. ${term('spectrum', 'Spektrumda')} her biri notalardan ayrı, kendi frekanslarında durur. Üzerlerini boyayıp kapat; ters Fourier dönüşümü temizlenmiş sesi kurar. Buna ${term('filter', 'filtre')} denir; ses düzenleme programları ve telefon görüşmeleri de benzer fikirler kullanır.`,
+  },
   'c7.canvasLabel': {
-    en: 'Top: a radar sends waves at a target and the echo returns squeezed or stretched (not to scale). Bottom: the spectrum of the radar signal; the peak sits at the Doppler shift.',
-    pl: 'U góry: radar wysyła fale w stronę celu, a echo wraca ściśnięte lub rozciągnięte (nie w skali). Na dole: widmo sygnału radaru; szczyt leży na przesunięciu Dopplera.',
-    tr: 'Üstte: radar hedefe dalga gönderir, yankı sıkışmış ya da gerilmiş olarak döner (ölçekli değil). Altta: radar sinyalinin spektrumu; tepe Doppler kaymasının olduğu yerde.',
+    en: 'Top: 60 milliseconds of the sound, noisy in grey and cleaned in green. Bottom: its spectrum from 20 Hz to 16 kHz; painted bands are switched off.',
+    pl: 'U góry: 60 milisekund dźwięku, zaszumiony na szaro, oczyszczony na zielono. Na dole: jego widmo od 20 Hz do 16 kHz; zamalowane pasma są wyłączone.',
+    tr: 'Üstte: sesin 60 milisaniyesi, gürültülü hali gri, temizlenmiş hali yeşil. Altta: 20 Hz’den 16 kHz’e spektrumu; boyanan bantlar kapalı.',
   },
-  'c7.target': { en: 'Target', pl: 'Cel', tr: 'Hedef' },
-  'c7.car': { en: 'Car, traffic radar', pl: 'Samochód, radar drogowy', tr: 'Araba, trafik radarı' },
-  'c7.rain': { en: 'Rain, weather radar', pl: 'Deszcz, radar pogodowy', tr: 'Yağmur, hava radarı' },
-  'c7.speed': { en: 'Speed toward the radar', pl: 'Prędkość w stronę radaru', tr: 'Radara doğru hız' },
-  'c7.listen': { en: 'Listen to the shift', pl: 'Posłuchaj przesunięcia', tr: 'Kaymayı dinle' },
-  'c7.listenStop': { en: 'Stop listening', pl: 'Przestań słuchać', tr: 'Dinlemeyi bırak' },
-  'c7.now': {
-    en: '<i>v</i> = {v} m/s, <i>f</i><sub>0</sub> = {f0} GHz → <i>f</i><sub>D</sub> = {fd} Hz',
-    pl: '<i>v</i> = {v} m/s, <i>f</i><sub>0</sub> = {f0} GHz → <i>f</i><sub>D</sub> = {fd} Hz',
-    tr: '<i>v</i> = {v} m/s, <i>f</i><sub>0</sub> = {f0} GHz → <i>f</i><sub>D</sub> = {fd} Hz',
+  'c7.brush': { en: 'Brush', pl: 'Pędzel', tr: 'Fırça' },
+  'c7.brushCut': { en: 'Switch off', pl: 'Wyłącza', tr: 'Kapatsın' },
+  'c7.brushKeep': { en: 'Bring back', pl: 'Przywraca', tr: 'Geri getirsin' },
+  'c7.presets': { en: 'Or try', pl: 'Albo spróbuj', tr: 'Ya da dene' },
+  'c7.pHum': { en: 'Remove the hum', pl: 'Usuń brum', tr: 'Uğultuyu sil' },
+  'c7.pWhine': { en: 'Remove the whine', pl: 'Usuń pisk', tr: 'Tiz sesi sil' },
+  'c7.pHiss': { en: 'Cut everything above the tune', pl: 'Utnij wszystko nad melodią', tr: 'Melodinin üstünü kes' },
+  'c7.pReset': { en: 'Start again', pl: 'Od nowa', tr: 'Baştan' },
+  'c7.listen': { en: 'Listen to', pl: 'Posłuchaj', tr: 'Dinle' },
+  'c7.listenNoisy': { en: 'Noisy', pl: 'Z szumem', tr: 'Gürültülü' },
+  'c7.listenClean': { en: 'Cleaned', pl: 'Oczyszczone', tr: 'Temizlenmiş' },
+  'c7.play': { en: 'Play', pl: 'Odtwórz', tr: 'Çal' },
+  'c7.stop': { en: 'Stop', pl: 'Zatrzymaj', tr: 'Durdur' },
+  'c7.hint': {
+    en: 'Paint on the spectrum. Click, then scroll to zoom.',
+    pl: 'Maluj po widmie. Kliknij i przewiń, aby przybliżyć.',
+    tr: 'Spektrumun üstüne boya. Yakınlaştırmak için tıkla, sonra kaydır.',
   },
-  'c7.measured': {
-    en: 'The FFT finds the peak at {fd} Hz, which gives back a speed of {v} km/h.',
-    pl: 'FFT znajduje szczyt przy {fd} Hz, co daje z powrotem prędkość {v} km/h.',
-    tr: 'FFT tepeyi {fd} Hz’de buluyor; bu da geriye {v} km/h hız veriyor.',
+  'c7.snr': {
+    en: 'How clean, compared with the tune alone (signal-to-noise ratio): {a} dB before, {b} dB now. Cutting the notes themselves lowers it again.',
+    pl: 'Jak czysto w porównaniu z samą melodią (stosunek sygnału do szumu): {a} dB przedtem, {b} dB teraz. Wycięcie samych nut znów go obniża.',
+    tr: 'Yalnız melodiye göre ne kadar temiz (sinyal-gürültü oranı): önce {a} dB, şimdi {b} dB. Notaların kendisini kesmek oranı yeniden düşürür.',
   },
-  'c7.measuredStill': {
-    en: 'Standing still: no shift, the echo sits at 0 Hz with everything else that does not move.',
-    pl: 'Bez ruchu: brak przesunięcia, echo leży przy 0 Hz razem ze wszystkim, co stoi w miejscu.',
-    tr: 'Hareketsiz: kayma yok, yankı hareket etmeyen her şeyle birlikte 0 Hz’de duruyor.',
-  },
-  'c7.note': {
-    en: 'Traffic speed radars often use the K band near 24 GHz; weather radars in Europe commonly use the C band near 5.6 GHz. The same speed gives a smaller shift at the lower frequency.',
-    pl: 'Radarowe mierniki prędkości często pracują w paśmie K, w okolicach 24 GHz; radary pogodowe w Europie zwykle w paśmie C, w okolicach 5,6 GHz. Ta sama prędkość daje mniejsze przesunięcie przy niższej częstotliwości.',
-    tr: 'Trafik hız radarları çoğunlukla 24 GHz civarındaki K bandını, Avrupa’daki hava radarları ise genellikle 5,6 GHz civarındaki C bandını kullanır. Aynı hız, daha düşük frekansta daha küçük bir kayma verir.',
-  },
-  'c7.notToScale': { en: 'not to scale', pl: 'nie w skali', tr: 'ölçekli değil' },
-  'c7.radar': { en: 'radar', pl: 'radar', tr: 'radar' },
-  'c7.approaching': { en: 'approaching', pl: 'zbliża się', tr: 'yaklaşıyor' },
-  'c7.leaving': { en: 'moving away', pl: 'oddala się', tr: 'uzaklaşıyor' },
-  'c7.still': { en: 'standing still', pl: 'stoi', tr: 'duruyor' },
-  'c7.spectrum': { en: 'Spectrum of the simulated radar signal', pl: 'Widmo symulowanego sygnału radaru', tr: 'Simüle edilmiş radar sinyalinin spektrumu' },
-  'c7.clutter': { en: 'things that do not move', pl: 'to, co stoi w miejscu', tr: 'hareket etmeyenler' },
+  'c7.waveLabel': { en: 'Wave: noisy (grey) and cleaned (green)', pl: 'Fala: z szumem (szara) i oczyszczona (zielona)', tr: 'Dalga: gürültülü (gri) ve temizlenmiş (yeşil)' },
+  'c7.tagHum': { en: 'hum', pl: 'brum', tr: 'uğultu' },
+  'c7.tagTune': { en: 'tune', pl: 'melodia', tr: 'melodi' },
+  'c7.tagWhine': { en: 'whine', pl: 'pisk', tr: 'tiz ses' },
+  'c7.tagHiss': { en: 'hiss', pl: 'syk', tr: 'cızırtı' },
 
   // ───────────── VIII. Quiz ─────────────
   'c8.title': { en: 'Challenge arena', pl: 'Sprawdź się', tr: 'Kendini sına' },
@@ -456,24 +452,24 @@ export const dict = {
     pl: 'Dyskretna transformata kosinusowa: krewna DFT, która używa wyłącznie kosinusów, co dobrze pasuje do bloków obrazu. JPEG stosuje ją do bloków 8×8 pikseli.',
     tr: 'Ayrık kosinüs dönüşümü: yalnızca kosinüs kullanan, DFT’nin bir akrabası; görüntü bloklarına çok uygundur. JPEG bunu 8×8 piksellik bloklara uygular.',
   },
+  'gloss.filter.term': { en: 'Filter', pl: 'Filtr', tr: 'Filtre' },
+  'gloss.filter.def': {
+    en: 'Something that lets some frequencies through and holds others back. In the Fourier picture it is simple: multiply each frequency by a number between 0 (blocked) and 1 (passed), then transform back.',
+    pl: 'Coś, co przepuszcza jedne częstotliwości, a zatrzymuje inne. W ujęciu Fouriera to proste: pomnóż każdą częstotliwość przez liczbę od 0 (zablokowana) do 1 (przepuszczona) i wróć transformatą odwrotną.',
+    tr: 'Bazı frekansları geçirip bazılarını tutan şey. Fourier bakışıyla basittir: her frekansı 0 (engellendi) ile 1 (geçti) arasında bir sayıyla çarp, sonra geri dönüştür.',
+  },
   'gloss.psnr.term': { en: 'PSNR', pl: 'PSNR', tr: 'PSNR' },
   'gloss.psnr.def': {
     en: 'Peak signal-to-noise ratio: how close a compressed picture is to the original, in decibels. It compares the pixel errors with the largest possible pixel value; higher means closer.',
     pl: 'Szczytowy stosunek sygnału do szumu: jak bardzo skompresowany obraz przypomina oryginał, w decybelach. Porównuje błędy pikseli z największą możliwą wartością piksela; więcej znaczy bliżej.',
     tr: 'Tepe sinyal-gürültü oranı: sıkıştırılmış bir resmin asıl resme ne kadar yakın olduğunu desibel olarak verir. Piksel hatalarını en büyük olası piksel değeriyle karşılaştırır; yüksek değer daha yakın demektir.',
   },
-  'gloss.doppler.term': { en: 'Doppler effect', pl: 'Efekt Dopplera', tr: 'Doppler etkisi' },
-  'gloss.doppler.def': {
-    en: 'The change in a wave’s frequency when its source or the object reflecting it moves: higher when it approaches, lower when it moves away.',
-    pl: 'Zmiana częstotliwości fali, gdy porusza się jej źródło lub obiekt, od którego się odbija: wyższa przy zbliżaniu, niższa przy oddalaniu.',
-    tr: 'Dalganın kaynağı ya da onu yansıtan cisim hareket ettiğinde frekansında oluşan değişim: yaklaşırken yükselir, uzaklaşırken düşer.',
-  },
 };
 
 export const glossaryKeys = [
   'gloss.epicycle', 'gloss.sine', 'gloss.phasor', 'gloss.frequency', 'gloss.amplitude', 'gloss.phase',
   'gloss.harmonic', 'gloss.fourierSeries', 'gloss.gibbs', 'gloss.dft', 'gloss.fft', 'gloss.spectrum',
-  'gloss.dct', 'gloss.psnr', 'gloss.doppler',
+  'gloss.dct', 'gloss.psnr', 'gloss.filter',
 ];
 
 // Sources keep their original titles (not translated).

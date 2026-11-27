@@ -118,7 +118,10 @@
 }
 .dct-inspect__fig figcaption { font-family: var(--sans); font-size: var(--fs-14); color: var(--ivory-2); line-height: 1.3; }
 .inst__caption--panel { padding: 0; border: 0; }
-@media (hover: hover) and (pointer: fine) { .instrument-canvas.is-divider { cursor: ew-resize; } }
+@media (hover: hover) and (pointer: fine) {
+  .instrument-canvas.is-divider { cursor: ew-resize; }
+  .instrument-canvas.is-brush { cursor: cell; }
+}
 
 /* ───────────── Quiz (pass e) ───────────── */
 .quiz { grid-column: 1 / span 8; margin-top: var(--s-6); }
