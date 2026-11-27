@@ -72,7 +72,7 @@ export function init(section) {
   const controls = new OrbitControls(userCam, slot);
   slot.style.touchAction = 'pan-y';            // vertical swipes keep scrolling the page
   controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
+  controls.dampingFactor = 0.14;   // short glide; lower values feel like lag on slower frame rates
   controls.enableZoom = false;                 // turned on while the view is engaged
   controls.zoomSpeed = 0.8;
   controls.rotateSpeed = 0.7;

@@ -91,4 +91,22 @@ function boot() {
   setTimeout(() => document.getElementById('orrery')?.classList.add('is-revealed'), 3000);
 }
 
+// ?debug: a small frames-per-second readout (top-left) to check smoothness on a given machine
+function initFpsMeter() {
+  const el = document.createElement('div');
+  el.style.cssText = 'position:fixed;left:8px;top:64px;z-index:99;padding:2px 6px;font:12px/1.4 system-ui;background:#0B1A2B;color:#62A897;border:1px solid #62A897;border-radius:3px;pointer-events:none';
+  document.body.appendChild(el);
+  let n = 0, worst = 0, last = performance.now(), t0 = last;
+  const tick = (now) => {
+    n++; worst = Math.max(worst, now - last); last = now;
+    if (now - t0 >= 1000) {
+      el.textContent = `${Math.round((n * 1000) / (now - t0))} fps · worst ${Math.round(worst)} ms`;
+      n = 0; worst = 0; t0 = now;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 boot();
+if (new URLSearchParams(location.search).has('debug')) initFpsMeter();

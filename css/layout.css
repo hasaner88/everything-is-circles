@@ -8,10 +8,9 @@
   transition: background-color 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
 }
 .topbar.is-scrolled {
-  background: rgb(19 38 59 / 0.92);
+  /* no backdrop blur: over a live WebGL canvas it is re-computed every frame (stutter on laptop GPUs) */
+  background: rgb(19 38 59 / 0.97);
   box-shadow: 0 1px 0 var(--hair);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 .brand {
   display: inline-flex; align-items: center; gap: var(--s-3);
@@ -191,8 +190,7 @@ html.js:not(.reduced-motion) .hero:not(.is-revealed) .hero__sub { opacity: 0; }
   .pocket {
     display: block; position: fixed; z-index: 35; left: 0; right: 0; bottom: 0;
     padding-bottom: env(safe-area-inset-bottom);
-    background: rgb(19 38 59 / 0.94); box-shadow: 0 -1px 0 var(--hair);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    background: rgb(19 38 59 / 0.97); box-shadow: 0 -1px 0 var(--hair);
     font-family: var(--sans);
   }
   .pocket__bar { height: 2px; background: var(--hair); }
