@@ -47,6 +47,10 @@ function frame(now) {
     task.update(step, task.time, task);
     any = true;
   }
+  // A task may call invalidate() → kick() during its update, which already scheduled the next
+  // frame. Scheduling again here would queue two callbacks per frame, then four, then eight…
+  // (that runaway is what froze the page after a drag). One pending frame at most.
+  if (raf) return;
   if (any || [...tasks].some(wants)) raf = requestAnimationFrame(frame);
   else last = 0;
 }
