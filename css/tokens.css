@@ -1,0 +1,54 @@
+/* Design tokens: enamel, brass, verdigris (see PLAN.md §2) */
+:root {
+  /* Core palette */
+  --enamel:       #13263B;  /* page ground */
+  --enamel-deep:  #0B1A2B;  /* instrument wells, 3D sky */
+  --brass:        #CBA45E;  /* what you control: circles, inputs */
+  --verdigris:    #62A897;  /* what comes out: sums, results */
+  --ivory:        #E6E8E0;  /* text, engraved lines */
+  --garnet:       #C2566C;  /* errors, overshoot, recording */
+
+  /* Derived tints (same hues, never new ones) */
+  --ivory-2:      rgb(230 232 224 / 0.74);  /* secondary text, AA on enamel */
+  --ivory-3:      rgb(230 232 224 / 0.44);  /* non-text marks */
+  --hair:         rgb(230 232 224 / 0.16);  /* graticule, rules */
+  --hair-strong:  rgb(230 232 224 / 0.28);
+  --brass-dim:    rgb(203 164 94 / 0.38);
+  --brass-wash:   rgb(203 164 94 / 0.10);
+  --verdigris-dim:rgb(98 168 151 / 0.40);
+  --enamel-raise: #1A3049;  /* raised surface: control plate */
+
+  /* Type */
+  --serif: "Spectral", "Iowan Old Style", Georgia, serif;
+  --sans:  "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+
+  /* Scale: perfect fourth, 1.333 */
+  --fs-14: 0.875rem;
+  --fs-15: 0.9375rem;
+  --fs-17: 1.0625rem;
+  --fs-19: 1.1875rem;
+  --fs-25: clamp(1.3rem, 1.1rem + 0.8vw, 1.5625rem);
+  --fs-34: clamp(1.65rem, 1.3rem + 1.4vw, 2.125rem);
+  --fs-45: clamp(2.1rem, 1.5rem + 2.4vw, 2.8125rem);
+  --fs-80: clamp(3.2rem, 1.6rem + 6.2vw, 5.75rem);
+
+  /* Space (8-pt rhythm with a few half steps) */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem; --s-9: 7rem;
+
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);
+  --measure: 64ch;
+  --topbar-h: 3.75rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-press: 140ms;
+  --t-ui: 200ms;
+
+  /* Radius is hierarchical: machined plates are nearly square, round controls are round */
+  --r-plate: 2px;
+  --r-control: 3px;
+
+  --focus: 0 0 0 2px var(--enamel), 0 0 0 4px var(--brass);
+}
