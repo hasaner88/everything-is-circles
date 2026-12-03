@@ -1,6 +1,6 @@
 # Project: "Everything Is Circles" — interactive Fourier explainer
 
-Full brief: see `PROMPT.md`. Current plan: see `PLAN.md` (keep it up to date).
+Full brief: see `PROMPT.md`.
 
 ## Always
 - Use the project skills in `.claude/skills/`: `frontend-design` for direction, `build-threejs-scroll-worlds` for 3D, `cinematic-gsap-lenis-motion-system` for motion, `emil-design-eng` for interaction polish, `audit-ai-design-slop` after every major change.
